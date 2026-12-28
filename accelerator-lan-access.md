@@ -4,7 +4,7 @@ layout: default
 title: "开了加速器后打印机、NAS 连不上怎么办？"
 description: "打开网络加速器或 VPN 后打印机离线、NAS 无法访问、共享文件夹打不开？教你检查局域网连接、代理模式和设备权限，恢复正常访问。"
 permalink: /accelerator-lan-access.html
-last_modified_at: '2026-12-28'
+last_modified_at: "2026-12-28"
 ---
 
 # 开了加速器后打印机、NAS 连不上怎么办？

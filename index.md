@@ -57,6 +57,14 @@ layout: default
     <a href="{{ '/social-app-accelerator.html' | relative_url }}" class="home-scenario-link"><span><strong>社交软件消息或通话异常</strong><small>区分通知延迟、媒体加载和语音卡顿</small></span><span aria-hidden="true">→</span></a>
     <a href="{{ '/remote-work-network.html' | relative_url }}" class="home-scenario-link"><span><strong>远程会议与文件上传不稳定</strong><small>检查上行、实时通话和企业网络规则</small></span><span aria-hidden="true">→</span></a>
     <a href="{{ '/cross-border-network.html' | relative_url }}" class="home-scenario-link"><span><strong>跨境业务后台无法正常操作</strong><small>排查登录验证、保存失败和上传中断</small></span><span aria-hidden="true">→</span></a>
+    
+<a href="{{ '/accelerator-lan-access.html' | relative_url }}" class="home-scenario-link">
+  <span>
+    <strong>开加速器后打印机、NAS 连不上怎么办？</strong>
+    <small>排查局域网访问、打印机离线和文件共享问题</small>
+  </span>
+  <span aria-hidden="true">→</span>
+</a>
   </div>
 </section>
 

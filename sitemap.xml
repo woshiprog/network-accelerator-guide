@@ -7,13 +7,18 @@ sitemap: false
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {% assign sitemap_pages = site.pages | sort: "url" %}
 {% for p in sitemap_pages %}
+  {% assign path = p.url | replace: 'index.html', '' %}
+  {% assign suffix = path | slice: -5, 5 %}
+  {% assign last = path | slice: -1, 1 %}
   {% if p.layout == 'default' %}
-  {% unless p.noindex or p.sitemap == false %}
+    {% unless p.noindex or p.sitemap == false or p.robots contains 'noindex' or path == '/404.html' %}
+      {% if suffix == '.html' or last == '/' %}
   <url>
-    <loc>{{ p.url | absolute_url | xml_escape }}</loc>{% if p.last_modified_at %}
+    <loc>{{ site.canonical_base_url | append: path | xml_escape }}</loc>{% if p.last_modified_at %}
     <lastmod>{{ p.last_modified_at | date: "%Y-%m-%d" }}</lastmod>{% endif %}
   </url>
-  {% endunless %}
+      {% endif %}
+    {% endunless %}
   {% endif %}
 {% endfor %}
 </urlset>

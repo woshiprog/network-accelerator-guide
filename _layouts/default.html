@@ -11,7 +11,7 @@
   <link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}">
 
   {% assign canonical_path = page.url | replace: 'index.html', '' %}
-  {% assign canonical_url = canonical_path | absolute_url %}
+  {% assign canonical_url = site.canonical_base_url | append: canonical_path %}
   {% assign page_title = page.title | default: site.title %}
   {% assign page_description = page.description | default: site.description %}
   <title>{{ page_title | escape }}{% unless page_title contains site.title %} | {{ site.title | escape }}{% endunless %}</title>
@@ -24,7 +24,7 @@
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:description" content="{{ page_description | escape }}">
   <meta property="og:url" content="{{ canonical_url }}">
-  <meta property="og:image" content="{{ '/assets/images/network-accelerator-hero.webp' | absolute_url }}">
+  <meta property="og:image" content="{{ site.canonical_base_url | append: '/assets/images/network-accelerator-hero.webp' }}">
   <meta property="og:image:alt" content="网络加速器指南">
   <meta name="twitter:card" content="summary_large_image">
   {% if page.url == '/' %}<link rel="preload" as="image" href="{{ '/assets/images/network-accelerator-hero.webp' | relative_url }}" fetchpriority="high">{% endif %}
@@ -36,8 +36,8 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": {{ site.url | append: site.baseurl | append: '/#website' | jsonify }},
-        "url": {{ site.url | append: site.baseurl | append: '/' | jsonify }},
+        "@id": {{ site.canonical_base_url | append: '/#website' | jsonify }},
+        "url": {{ site.canonical_base_url | append: '/' | jsonify }},
         "name": {{ site.title | jsonify }},
         "inLanguage": "zh-CN"
       },
@@ -47,7 +47,7 @@
         "url": {{ canonical_url | jsonify }},
         "name": {{ page_title | jsonify }},
         "description": {{ page_description | jsonify }},
-        "isPartOf": {"@id": {{ site.url | append: site.baseurl | append: '/#website' | jsonify }}},
+        "isPartOf": {"@id": {{ site.canonical_base_url | append: '/#website' | jsonify }}},
         "inLanguage": "zh-CN"{% if page.last_modified_at %},
         "dateModified": {{ page.last_modified_at | jsonify }}{% endif %}
       }

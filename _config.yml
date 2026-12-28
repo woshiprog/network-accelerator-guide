@@ -3,6 +3,8 @@ description: "面向中文用户的网络加速工具使用与连接排查指南
 lang: "zh-CN"
 url: "https://woshiprog.github.io"
 baseurl: "/network-accelerator-guide"
+# Identifies the preferred GitHub Pages version independently of the deployment baseurl.
+canonical_base_url: "https://woshiprog.github.io/network-accelerator-guide"
 
 exclude:
   - README.md
